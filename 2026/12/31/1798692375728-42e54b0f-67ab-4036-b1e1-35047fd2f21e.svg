@@ -1,0 +1,70 @@
+<?xml version="1.0" standalone="no"?>
+<svg id="svg-qps" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="100%">
+          <rect width="1100" height="520" fill="#ffffff" rx="12"/>
+          <defs>
+            <linearGradient id="g-base" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
+            <linearGradient id="g-fast" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#047857"/></linearGradient>
+            <linearGradient id="g-heavy" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#14b8a6"/><stop offset="100%" stop-color="#0f766e"/></linearGradient>
+          </defs>
+          <text x="550" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">跨节点 HTTP/1.1 吞吐量对比 (c=16)：无网格原生基线 (Base) vs WeMesh 各治理复杂度</text>
+          <text x="550" y="62" text-anchor="middle" font-size="13" fill="#64748b" font-family="system-ui, -apple-system, sans-serif">Fortio 1.77.0 · Keep-Alive · 16 Sockets · 越高越好 (k QPS，括号内为相对原生 Base 吞吐保留率)</text>
+          <rect x="300" y="76" width="14" height="14" rx="3" fill="url(#g-base)"/>
+          <text x="320" y="88" font-size="12.5" fill="#334155" font-weight="600" font-family="system-ui, sans-serif">P0 原生无网格基线 (98.2k QPS)</text>
+          <rect x="525" y="76" width="14" height="14" rx="3" fill="url(#g-fast)"/>
+          <text x="545" y="88" font-size="12.5" fill="#334155" font-weight="600" font-family="system-ui, sans-serif">WeMesh 零拷贝快路径 (P1–P4)</text>
+          <rect x="745" y="76" width="14" height="14" rx="3" fill="url(#g-heavy)"/>
+          <text x="765" y="88" font-size="12.5" fill="#334155" font-weight="600" font-family="system-ui, sans-serif">WeMesh 改写/权重/泳道治理 (P5–P8)</text>
+          <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4">
+            <line x1="85" y1="430" x2="1055" y2="430" stroke="#94a3b8" stroke-dasharray="0"/>
+            <line x1="85" y1="373.6" x2="1055" y2="373.6"/><line x1="85" y1="317.3" x2="1055" y2="317.3"/>
+            <line x1="85" y1="260.9" x2="1055" y2="260.9"/><line x1="85" y1="204.5" x2="1055" y2="204.5"/>
+            <line x1="85" y1="148.2" x2="1055" y2="148.2"/>
+          </g>
+          <line x1="85" y1="153.3" x2="1055" y2="153.3" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="6,4"/>
+          <text x="1050" y="147" text-anchor="end" font-size="11.5" font-weight="600" fill="#2563eb" font-family="system-ui, sans-serif">Base 基线 98.2k QPS (100%)</text>
+          <g font-size="12" fill="#475569" text-anchor="end" font-family="system-ui, sans-serif">
+            <text x="75" y="434">0</text><text x="75" y="378">20k</text><text x="75" y="321">40k</text>
+            <text x="75" y="265">60k</text><text x="75" y="209">80k</text><text x="75" y="152">100k</text>
+          </g>
+          <text x="26" y="275" text-anchor="middle" font-size="13" font-weight="600" fill="#334155" transform="rotate(-90 26,275)" font-family="system-ui, sans-serif">吞吐量 Throughput (QPS)</text>
+          <g font-family="system-ui, sans-serif">
+            <rect x="112" y="153.3" width="56" height="276.7" rx="5" fill="url(#g-base)"/>
+            <text x="140" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">98.2k</text>
+            <text x="140" y="128" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2563eb">(100%)</text>
+            <rect x="218" y="193.1" width="56" height="236.9" rx="5" fill="url(#g-fast)"/>
+            <text x="246" y="184" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">84.0k</text>
+            <text x="246" y="169" text-anchor="middle" font-size="11.5" font-weight="600" fill="#059669">(85.6%)</text>
+            <rect x="324" y="169.8" width="56" height="260.2" rx="5" fill="url(#g-fast)"/>
+            <text x="352" y="161" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">92.3k</text>
+            <text x="352" y="146" text-anchor="middle" font-size="11.5" font-weight="600" fill="#059669">(94.1%)</text>
+            <rect x="430" y="171.6" width="56" height="258.4" rx="5" fill="url(#g-fast)"/>
+            <text x="458" y="163" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">91.7k</text>
+            <text x="458" y="148" text-anchor="middle" font-size="11.5" font-weight="600" fill="#059669">(93.4%)</text>
+            <rect x="536" y="169.4" width="56" height="260.6" rx="5" fill="url(#g-fast)"/>
+            <text x="564" y="161" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">92.5k</text>
+            <text x="564" y="146" text-anchor="middle" font-size="11.5" font-weight="600" fill="#059669">(94.2%)</text>
+            <rect x="642" y="268.2" width="56" height="161.8" rx="5" fill="url(#g-heavy)"/>
+            <text x="670" y="259" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">57.4k</text>
+            <text x="670" y="244" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0d9488">(58.5%)</text>
+            <rect x="748" y="226.6" width="56" height="203.4" rx="5" fill="url(#g-heavy)"/>
+            <text x="776" y="217" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">72.2k</text>
+            <text x="776" y="202" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0d9488">(73.5%)</text>
+            <rect x="854" y="277.0" width="56" height="153.0" rx="5" fill="url(#g-heavy)"/>
+            <text x="882" y="268" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">54.3k</text>
+            <text x="882" y="253" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0d9488">(55.3%)</text>
+            <rect x="960" y="217.4" width="56" height="212.6" rx="5" fill="url(#g-heavy)"/>
+            <text x="988" y="208" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">75.5k</text>
+            <text x="988" y="193" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0d9488">(76.9%)</text>
+          </g>
+          <g font-size="12" fill="#1e293b" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">
+            <text x="140" y="452">P0_Base</text><text x="140" y="470" font-size="11" fill="#64748b" font-weight="400">原生直连基线</text>
+            <text x="246" y="452">P1_Single</text><text x="246" y="470" font-size="11" fill="#64748b" font-weight="400">单条路由</text>
+            <text x="352" y="452">P2_10Rules</text><text x="352" y="470" font-size="11" fill="#64748b" font-weight="400">10 条路由</text>
+            <text x="458" y="452">P3_50Rules</text><text x="458" y="470" font-size="11" fill="#64748b" font-weight="400">50 条路由</text>
+            <text x="564" y="452">P4_Combo</text><text x="564" y="470" font-size="11" fill="#64748b" font-weight="400">多维组合匹配</text>
+            <text x="670" y="452">P5_Rewrite</text><text x="670" y="470" font-size="11" fill="#64748b" font-weight="400">请求/响应头改写</text>
+            <text x="776" y="452">P6_Weight</text><text x="776" y="470" font-size="11" fill="#64748b" font-weight="400">90:10 权重分流</text>
+            <text x="882" y="452">P7_FullCombo</text><text x="882" y="470" font-size="11" fill="#64748b" font-weight="400">匹配+改写+权重</text>
+            <text x="988" y="452">P8_Swimlane</text><text x="988" y="470" font-size="11" fill="#64748b" font-weight="400">&lt;T&gt; 泛型泳道</text>
+          </g>
+        </svg>
